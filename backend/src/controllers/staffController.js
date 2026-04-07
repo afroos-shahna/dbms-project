@@ -164,7 +164,7 @@ exports.updatePaymentStatus = async (req, res) => {
 exports.getAllOrders = async (req, res) => {
     try {
         const orders = await pool.query(
-            "SELECT o.*, c.first_name, c.last_name, c.room_number FROM orders o JOIN customers c ON o.customer_id = c.id ORDER BY o.created_at DESC"
+            "SELECT o.*, c.first_name, c.last_name, c.room_number, d.delivery_time FROM orders o JOIN customers c ON o.customer_id = c.id LEFT JOIN delivery_details d ON o.id = d.order_id ORDER BY o.created_at DESC"
         );
         res.json(orders.rows);
     } catch (err) {

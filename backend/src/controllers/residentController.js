@@ -90,3 +90,13 @@ exports.confirmDelivery = async (req, res) => {
         res.status(500).json({ message: 'Server error' });
     }
 };
+
+exports.getCharges = async (req, res) => {
+    try {
+        const charges = await pool.query('SELECT * FROM charge');
+        res.json(charges.rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error' });
+    }
+};

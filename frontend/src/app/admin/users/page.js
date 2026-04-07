@@ -48,6 +48,25 @@ export default function AdminUsers() {
     }
   };
 
+  const handleDeleteUser = async (id) => {
+    if (!confirm('Are you sure you want to delete this user? This will also delete their related records.')) return;
+    const token = localStorage.getItem('token');
+    try {
+      const res = await fetch(`/api/admin/users/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (res.ok) {
+        setUsers(users.filter(u => u.id !== id));
+      } else {
+        const d = await res.json();
+        alert(d.message || "Error deleting user");
+      }
+    } catch(err) {
+      alert("Server error");
+    }
+  };
+
   return (
     <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--background)' }}>
       <Sidebar role="admin" />
@@ -113,6 +132,7 @@ export default function AdminUsers() {
                 <th style={{ padding: '1rem' }}>Email</th>
                 <th style={{ padding: '1rem' }}>Role</th>
                 <th style={{ padding: '1rem' }}>Created At</th>
+                <th style={{ padding: '1rem' }}>Action</th>
               </tr>
             </thead>
             <tbody>
@@ -131,9 +151,12 @@ export default function AdminUsers() {
                     </span>
                   </td>
                   <td style={{ padding: '1rem', color: 'var(--text-muted)' }}>{new Date(u.created_at).toLocaleDateString()}</td>
+                  <td style={{ padding: '1rem' }}>
+                    <button onClick={() => handleDeleteUser(u.id)} className="btn" style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem', background: 'var(--danger)', color: 'white' }}>Delete</button>
+                  </td>
                 </tr>
               ))}
-              {users.length === 0 && <tr><td colSpan="3" style={{ padding: '1rem', textAlign: 'center' }}>No users found</td></tr>}
+              {users.length === 0 && <tr><td colSpan="4" style={{ padding: '1rem', textAlign: 'center' }}>No users found</td></tr>}
             </tbody>
           </table>
         </div>

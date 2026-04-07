@@ -9,5 +9,6 @@ router.post('/orders', residentController.createOrder);
 router.get('/orders', residentController.getMyOrders);
 router.get('/orders/:id', residentController.getOrderDetails);
 router.put('/orders/:id/confirm', residentController.confirmDelivery);
+router.get('/charges', residentController.getCharges);
 
 module.exports = router;

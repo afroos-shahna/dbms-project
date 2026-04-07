@@ -61,7 +61,8 @@ export default function StaffHistory() {
                 <th style={{ padding: '1rem' }}>Items</th>
                 <th style={{ padding: '1rem' }}>Total</th>
                 <th style={{ padding: '1rem' }}>Status</th>
-                <th style={{ padding: '1rem' }}>Date</th>
+                <th style={{ padding: '1rem' }}>Order Date</th>
+                <th style={{ padding: '1rem' }}>Delivery Time</th>
               </tr>
             </thead>
             <tbody>
@@ -84,11 +85,14 @@ export default function StaffHistory() {
                     </span>
                   </td>
                   <td style={{ padding: '1rem', fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-                    {new Date(o.created_at).toLocaleDateString()}
+                    {new Date(o.created_at).toLocaleString()}
+                  </td>
+                  <td style={{ padding: '1rem', fontSize: '0.875rem', color: 'var(--text-muted)' }}>
+                    {o.delivery_time ? new Date(o.delivery_time).toLocaleString() : '-'}
                   </td>
                 </tr>
               ))}
-              {filteredOrders.length === 0 && <tr><td colSpan="7" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>No historical orders match your search.</td></tr>}
+              {filteredOrders.length === 0 && <tr><td colSpan="8" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>No historical orders match your search.</td></tr>}
             </tbody>
           </table>
         </div>

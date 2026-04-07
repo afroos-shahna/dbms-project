@@ -5,6 +5,7 @@ import Sidebar from '@/components/Sidebar';
 
 export default function ResidentDashboard() {
   const [orders, setOrders] = useState([]);
+  const [charges, setCharges] = useState([]);
   const router = useRouter();
 
   useEffect(() => {
@@ -20,7 +21,14 @@ export default function ResidentDashboard() {
       .then(res => res.json())
       .then(data => setOrders(data))
       .catch(console.error);
-  }, []);
+
+    fetch('/api/resident/charges', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    })
+      .then(res => res.json())
+      .then(data => setCharges(data))
+      .catch(console.error);
+  }, [router]);
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--background)' }}>
@@ -28,6 +36,19 @@ export default function ResidentDashboard() {
       <main style={{ flex: 1, padding: '2rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
             <h1 style={{ fontSize: '2rem', fontWeight: 'bold' }}>My Laundry</h1>
+        </div>
+
+        <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>Pricing & Services</h2>
+        <div className="card" style={{ marginBottom: '2rem', padding: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1rem' }}>
+            {charges.map(c => (
+              <div key={c.laundry_type} style={{ padding: '1rem', border: '1px solid var(--border)', borderRadius: '0.5rem', background: 'var(--background)' }}>
+                <h3 style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>{c.laundry_type}</h3>
+                <p style={{ color: 'var(--success)', fontWeight: 'bold', fontSize: '1.25rem' }}>Rs.{c.rate_per_item} <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>/ item</span></p>
+              </div>
+            ))}
+            {charges.length === 0 && <p style={{ color: 'var(--text-muted)' }}>No pricing information available.</p>}
+          </div>
         </div>
         
         <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>Order History</h2>
